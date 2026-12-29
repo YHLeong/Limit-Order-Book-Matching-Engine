@@ -1,3 +1,4 @@
+```markdown
 # lob_engine
 
 A C++20 limit order book matching engine with zero hot-path heap allocations, wait-free SPSC event rings, a Catch2 test suite, an RDTSC benchmark harness, and a FastAPI/WebSocket market-depth viewer.
@@ -13,7 +14,7 @@ A C++20 limit order book matching engine with zero hot-path heap allocations, wa
 - `viewer/feed_main.cpp`: `lob_feed` synthetic order-flow matcher streaming JSON lines (snapshots and events) to stdout.
 - `viewer/server.py`: FastAPI + WebSocket server streaming `lob_feed` book state at 10 Hz.
 - `requirements.txt`: Python dependencies for the viewer (`fastapi`, `uvicorn[standard]`).
-- `CMakeLists.txt`: CMake 3.20+ configuration for `lob`, executables, and CTest.[cite: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+- `CMakeLists.txt`: CMake 3.20+ configuration for `lob`, executables, and CTest.
 
 ## Architecture
 
@@ -22,7 +23,7 @@ A C++20 limit order book matching engine with zero hot-path heap allocations, wa
 - **Self-trade prevention (STP)**: Configured via `StpPolicy` (`None`, `CancelResting`, `CancelIncoming`, `CancelBoth`). Owner ID `0` is anonymous and exempt.
 - **Modify semantics**: Decreases in price or quantity at the same price preserve priority. Price changes or quantity increases remove and re-enter the order (which may cross and trade). Rejected modifies leave state unchanged.
 - **Indexing and occupancy**: `OrderIndex` uses open addressing, linear probing, `splitmix64` hashing, and backward-shift deletion at `<= 0.5` load factor. `LevelBitmap` accelerates `next`/`prev` non-empty level scans.
-- **Event streaming**: `OrderBook` publishes monotonic `seq` numbers to a non-blocking `Sink` (`NullSink`, `RingSink<Capacity>`, or custom). `SpscRingBuffer` drops on full rather than stalling the matcher; snapshots repair missed L2 deltas.[cite: 1, 4, 5, 8, 9, 10]
+- **Event streaming**: `OrderBook` publishes monotonic `seq` numbers to a non-blocking `Sink` (`NullSink`, `RingSink<Capacity>`, or custom). `SpscRingBuffer` drops on full rather than stalling the matcher; snapshots repair missed L2 deltas.
 
 ## Building and Testing
 
@@ -38,7 +39,7 @@ ctest --test-dir build --output-on-failure
 
 - `LOB_NATIVE` (default `ON`): Passes `-march=native` to the `lob` interface target.
 - `BUILD_TESTING`: Builds `lob_tests` when `tests/test_order_book.cpp` is present.
-- MinGW builds link with `-static` and probe for `-Wa,-muse-unaligned-vector-move`.[cite: 1, 9]
+- MinGW builds link with `-static` and probe for `-Wa,-muse-unaligned-vector-move`.
 
 ## Benchmarks
 
@@ -46,7 +47,7 @@ ctest --test-dir build --output-on-failure
 
 ```bash
 ./build/lob_bench [events=2000000] [seed=42]
-```[cite: 3]
+```
 
 ## Viewer
 
@@ -71,4 +72,5 @@ Standalone feed CLI:
 
 ```bash
 ./build/lob_feed [orders_per_second=500] [total_orders=0]
-```[cite: 2, 6, 7]
+```
+```
