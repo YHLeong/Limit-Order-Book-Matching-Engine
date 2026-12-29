@@ -1,4 +1,3 @@
-```markdown
 # lob_engine
 
 A C++20 limit order book matching engine with zero hot-path heap allocations, wait-free SPSC event rings, a Catch2 test suite, an RDTSC benchmark harness, and a FastAPI/WebSocket market-depth viewer.
@@ -73,4 +72,5 @@ Standalone feed CLI:
 ```bash
 ./build/lob_feed [orders_per_second=500] [total_orders=0]
 ```
-```
+
+If your client still renders this as plain text, copy it straight into `README.md` (no file-export tool is active in this session to attach a downloadable `.md`).
